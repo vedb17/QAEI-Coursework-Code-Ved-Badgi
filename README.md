@@ -19,16 +19,20 @@ pyCycle 4.4 fails on numpy ≥ 2.5.
 
 ## Run
 
-    python3 main.py path/to/data
+    python main.py path/to/data
 
 `path/to/data` must contain `Emissions/`, `GC_Output/` and `QAEI_Contrails/`.
 Use `--mc-samples 0` to skip the Monte Carlo (faster).
 
-`pycycle_nox.py` is run separately (`python pycycle_nox.py`) because it needs
-`om-pycycle` and `numpy<2.5` and takes ~3 min. Its result (`pycycle_nox.json`)
-is included in the repository, so `main.py` works without pyCycle installed.
-Re-run it only if the engine model or cruise conditions change.
+Only `main.py` is needed to reproduce the required outputs. The pyCycle result
+(`pycycle_nox.json`) is included, so `main.py` runs without pyCycle installed.
 
+To regenerate the pyCycle result as well (optional; needs `om-pycycle` and
+`numpy<2.5`, ~3 min), run it **before** `main.py`:
+
+    python pycycle_nox.py
+    python main.py path/to/data
+    
 ## Outputs
 
 `Results_Basic/` and `Results_Advanced/` each contain:
